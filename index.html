@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>Wankhede Kalam · responsive premium platform</title>
+  <!-- fonts & chart.js -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,600;14..32,700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #eef2f7;
+      font-family: 'Inter', 'Poppins', sans-serif;
+      color: #0a1f2c;
+      line-height: 1.5;
+    }
+
+    /* main wrapper – soft max width for huge screens, still fluid */
+    .premium-wrapper {
+      max-width: 1600px;
+      margin: 0 auto;
+      background: #f5f8ff;
+      box-shadow: 0 30px 60px -20px rgba(11,60,93,0.3);
+    }
+
+    /* ---------- responsive navigation ---------- */
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 5%;
+      background: #0B3C5D;
+      color: white;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      flex-wrap: wrap;
+      gap: 0.8rem 1.5rem;
+      border-bottom: 3px solid #FF6B00;
+    }
+    .nav-brand {
+      font-weight: 700;
+      font-size: clamp(1.3rem, 5vw, 1.8rem);
+      letter-spacing: -0.02em;
+      font-family: 'Poppins', sans-serif;
+      white-space: nowrap;
+    }
+    .nav-brand span {
+      color: #FF6B00;
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.2rem;
+      align-items: center;
+    }
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      padding: 0.4rem 0.2rem;
+      border-bottom: 2px solid transparent;
+      transition: 0.2s;
+      font-size: clamp(0.9rem, 2.5vw, 1rem);
+      white-space: nowrap;
+    }
+    .nav-links a:hover {
+      border-bottom-color: #FF6B00;
+    }
+    .nav-btn {
+      background: #FF6B00;
+      padding: 0.4rem 1.3rem;
+      border-radius: 40px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* ---------- hero + profile row (fully stacked on mobile) ---------- */
+    .hero-dash-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 2rem;
+      padding: 2rem 5%;
+      background: linear-gradient(135deg, #ffffff, #f1f7fe);
+    }
+    .hero-text-col {
+      flex: 1 1 300px;
+    }
+    .hero-text-col h1 {
+      font-size: clamp(2rem, 7vw, 3rem);
+      font-weight: 700;
+      color: #0B3C5D;
+      line-height: 1.2;
+    }
+    .hero-text-col .highlight {
+      color: #FF6B00;
+      border-bottom: 4px solid #FF6B00;
+      display: inline-block;
+    }
+    .hero-text-col p {
+      font-size: clamp(1rem, 3vw, 1.25rem);
+      color: #2a4b68;
+      margin: 1.2rem 0 1.8rem;
+      max-width: 550px;
+    }
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .btn-primary {
+      background: #0B3C5D;
+      color: white;
+      padding: 0.8rem 2rem;
+      border-radius: 60px;
+      font-weight: 600;
+      text-decoration: none;
+      box-shadow: 0 10px 18px -8px #0B3C5D;
+      transition: all 0.2s;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+      text-align: center;
+    }
+    .btn-primary:hover {
+      background: #0f4b75;
+      transform: scale(1.02);
+    }
+    .btn-orange {
+      background: #FF6B00;
+    }
+    .btn-orange:hover {
+      background: #e55f00;
+    }
+    .hero-img-col {
+      flex: 0 1 320px;
+      margin: 0 auto;
+    }
+    .hero-img-col img {
+      width: 100%;
+      max-width: 340px;
+      border-radius: 32px;
+      box-shadow: 0 25px 35px -12px #0B3C5D;
+      border: 4px solid white;
+      aspect-ratio: 1/1;
+      object-fit: cover;
+    }
+    /* profile chip (responsive) */
+    .profile-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.8rem;
+      background: white;
+      padding: 0.6rem 1.5rem 0.6rem 1rem;
+      border-radius: 60px;
+      box-shadow: 0 12px 18px -12px rgba(0,0,0,0.2);
+      margin-top: 1.8rem;
+      flex-wrap: wrap;
+    }
+    .profile-chip img {
+      width: 44px;
+      border-radius: 50%;
+      border: 2px solid #FF6B00;
+    }
+    .profile-chip span {
+      font-weight: 600;
+      color: #0B3C5D;
+    }
+    .profile-chip small {
+      color: #FF6B00;
+      font-weight: 500;
+    }
+
+    /* ---------- stat cards grid (responsive) ---------- */
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1.5rem;
+      padding: 1rem 5% 2rem;
+    }
+    .stat-card {
+      background: white;
+      border-radius: 28px;
+      padding: 1.6rem 1.2rem;
+      box-shadow: 0 20px 30px -10px rgba(11,60,93,0.1);
+      border: 1px solid rgba(255,107,0,0.2);
+      transition: 0.2s;
+    }
+    .stat-title {
+      font-weight: 600;
+      color: #0B3C5D;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 1rem;
+    }
+    .stat-value {
+      font-size: clamp(1.6rem, 5vw, 2.2rem);
+      font-weight: 700;
+      color: #FF6B00;
+      line-height: 1.2;
+      margin: 0.3rem 0 0.5rem;
+    }
+    .progress-mini {
+      background: #e4ebf5;
+      height: 12px;
+      border-radius: 20px;
+      overflow: hidden;
+      margin: 0.8rem 0 0.4rem;
+    }
+    .progress-mini-fill {
+      height: 100%;
+      background: #FF6B00;
+      width: 0%;
+      border-radius: 20px;
+    }
+    .stat-footer {
+      font-size: 0.85rem;
+      color: #436684;
+    }
+    .vault-btn {
+      background: #FF6B00;
+      border: none;
+      color: white;
+      padding: 0.4rem 1.2rem;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: 0.1s;
+    }
+    .vault-btn.small {
+      background: #0B3C5D;
+    }
+
+    /* ---------- main dash layout: 2 cols -> 1 col on mobile ---------- */
+    .dash-layout {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      padding: 1rem 5% 2rem;
+    }
+    .dash-center {
+      flex: 3 1 450px;
+      min-width: 280px;
+    }
+    .dash-side {
+      flex: 1.5 1 280px;
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    /* cards */
+    .card {
+      background: white;
+      border-radius: 32px;
+      padding: 1.8rem;
+      box-shadow: 0 15px 30px -10px rgba(0,0,0,0.05);
+      border: 1px solid #ffffff;
+      margin-bottom: 1.8rem;
+    }
+    .card-title {
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: #0B3C5D;
+      margin-bottom: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .card-title i {
+      color: #FF6B00;
+      font-size: 1.7rem;
+    }
+
+    /* chart container responsive */
+    .chart-container {
+      width: 100%;
+      height: auto;
+      min-height: 220px;
+      max-height: 280px;
+    }
+
+    /* leaderboard */
+    .rank-list {
+      list-style: none;
+    }
+    .rank-item {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      padding: 0.7rem 0;
+      border-bottom: 1px dashed #cbd6e4;
+      flex-wrap: wrap;
+    }
+    .rank-number {
+      background: #0B3C5D;
+      color: white;
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .rank-number.gold { background: #FF6B00; }
+    .rank-info { flex: 1; min-width: 120px; }
+    .rank-name { font-weight: 600; }
+    .rank-score { font-weight: 700; color: #0B3C5D; }
+
+    /* mock test box */
+    .mock-box {
+      background: #f7faff;
+      border-radius: 32px;
+      padding: 1.8rem;
+      border: 1px solid #FF6B0030;
+    }
+    .question {
+      font-weight: 600;
+      font-size: 1.15rem;
+      margin-bottom: 1.2rem;
+    }
+    .option-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+    .option-btn {
+      background: white;
+      border: 2px solid #cbd6e4;
+      padding: 0.7rem 1.5rem;
+      border-radius: 60px;
+      font-weight: 600;
+      color: #0B3C5D;
+      cursor: pointer;
+      transition: 0.1s;
+      flex: 1 0 auto;
+      max-width: 160px;
+    }
+    .option-btn:hover {
+      border-color: #FF6B00;
+      background: #fff2e4;
+    }
+    .test-feedback {
+      margin-top: 1.2rem;
+      background: #e8f0fe;
+      padding: 0.9rem;
+      border-radius: 60px;
+      text-align: center;
+      font-weight: 500;
+    }
+
+    /* study vault grid */
+    .vault-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 1rem;
+      margin-top: 0.8rem;
+    }
+    .vault-item {
+      background: #f2f8ff;
+      border-radius: 24px;
+      padding: 1.5rem 0.8rem;
+      text-align: center;
+      border: 1px solid white;
+    }
+    .vault-item h4 {
+      color: #0B3C5D;
+      margin-bottom: 0.8rem;
+      font-size: 1rem;
+    }
+
+    /* doubt box */
+    .doubt-premium {
+      background: white;
+      border-radius: 32px;
+      padding: 1.8rem;
+      border: 1px solid #d3e2f5;
+    }
+    .doubt-premium input,
+    .doubt-premium textarea {
+      width: 100%;
+      padding: 0.9rem 1.2rem;
+      margin: 0.5rem 0 1.2rem;
+      border-radius: 60px;
+      border: 1px solid #b8cee8;
+      font-family: inherit;
+      font-size: 1rem;
+    }
+    .doubt-premium textarea {
+      border-radius: 28px;
+      resize: vertical;
+    }
+
+    /* admin panel */
+    .admin-panel-premium {
+      background: #0B3C5D;
+      color: white;
+      border-radius: 40px;
+      padding: 2.5rem 5%;
+      margin: 1.5rem 5% 2.5rem;
+      box-shadow: 0 25px 40px -15px #0B3C5D;
+    }
+    .admin-panel-premium h2 {
+      font-size: clamp(1.6rem, 5vw, 2.2rem);
+      margin-bottom: 1.5rem;
+      font-weight: 600;
+    }
+    .admin-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .admin-btn {
+      background: white;
+      border: none;
+      padding: 0.8rem 1.8rem;
+      border-radius: 60px;
+      font-weight: 600;
+      color: #0B3C5D;
+      cursor: pointer;
+      transition: 0.2s;
+      font-size: 0.95rem;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    .admin-btn:hover {
+      background: #FF6B00;
+      color: white;
+    }
+    .admin-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      margin-top: 2rem;
+      font-size: 1.1rem;
+    }
+    .admin-stats span { color: #FF6B00; font-weight: 700; }
+
+    /* footer */
+    footer {
+      background: #0B3C5D;
+      color: white;
+      padding: 2rem 5%;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      border-top: 6px solid #FF6B00;
+    }
+    .footer-copy {
+      font-size: 0.95rem;
+    }
+    .footer-contact {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+
+    /* extra small screens fine-tuning */
+    @media (max-width: 480px) {
+      .profile-chip {
+        flex-direction: column;
+        align-items: flex-start;
+        width: 100%;
+      }
+      .option-btn {
+        max-width: 100%;
+      }
+      .rank-item {
+        gap: 0.4rem;
+      }
+      .nav-links a {
+        white-space: normal;
+      }
+    }
+    /* countdown style */
+    #countdown {
+      font-weight: 700;
+      color: #FF6B00;
+      font-size: clamp(1.4rem, 5vw, 2rem);
+    }
+  </style>
+</head>
+<body>
+<div class="premium-wrapper">
+
+  <!-- responsive navigation (always fits) -->
+  <nav class="navbar">
+    <div class="nav-brand">Wankhede <span>Kalam</span></div>
+    <div class="nav-links">
+      <a href="#">Dashboard</a>
+      <a href="#">Mock Tests</a>
+      <a href="#">Results</a>
+      <a href="#">Vault</a>
+      <a href="#">Payments</a>
+      <a href="#" class="nav-btn">Admin</a>
+    </div>
+  </nav>
+
+  <!-- hero + profile chip (mobile first) -->
+  <div class="hero-dash-row">
+    <div class="hero-text-col">
+      <h1>Build <span class="highlight">Government</span> Career<br>with Nanded's #1</h1>
+      <p>SSC · Banking · MPSC · full-student dashboard, live tests, AI insights & rank tracking.</p>
+      <div class="cta-group">
+        <a href="#" class="btn-primary">🎓 Apply now</a>
+        <a href="#" class="btn-primary btn-orange">📊 Demo</a>
+      </div>
+      <!-- profile chip from first code (fully responsive) -->
+      <div class="profile-chip">
+        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="student">
+        <span><strong>Rahul Patil</strong> <small>SSC 2026</small> · Roll 1023</span>
+      </div>
+    </div>
+    <div class="hero-img-col">
+      <img src="https://images.unsplash.com/photo-1588072432836-e10032774350?w=400&h=400&fit=crop" alt="students">
+    </div>
+  </div>
+
+  <!-- stat cards grid (auto fit) -->
+  <div class="stat-grid">
+    <div class="stat-card">
+      <div class="stat-title">📋 Attendance</div>
+      <div class="stat-value">85%</div>
+      <div class="progress-mini"><div class="progress-mini-fill" style="width:85%"></div></div>
+      <div class="stat-footer">↑ 4% vs last month</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-title">💰 Fee paid</div>
+      <div class="stat-value">₹25k / 40k</div>
+      <div class="progress-mini"><div class="progress-mini-fill" style="width:62%"></div></div>
+      <button class="vault-btn small" style="margin-top: 6px;">Pay now</button>
+    </div>
+    <div class="stat-card">
+      <div class="stat-title">⏳ next mock</div>
+      <div class="stat-value" id="countdown">16h 42m</div>
+      <div class="stat-footer">SSC full syllabus</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-title">🏆 weekly rank</div>
+      <div class="stat-value">#3</div>
+      <div class="stat-footer">among 128 students</div>
+    </div>
+  </div>
+
+  <!-- main flexible two column dash -->
+  <div class="dash-layout">
+    <!-- left/center column -->
+    <div class="dash-center">
+      <!-- chart card -->
+      <div class="card">
+        <div class="card-title"><i>📈</i> Performance analytics (percentile)</div>
+        <div class="chart-container">
+          <canvas id="performanceChart" style="width:100%; height:100%; min-height:200px;"></canvas>
+        </div>
+      </div>
+
+      <!-- study vault card -->
+      <div class="card">
+        <div class="card-title"><i>📚</i> Study material vault</div>
+        <div class="vault-grid">
+          <div class="vault-item"><h4>SSC Notes PDF</h4><button class="vault-btn">Download</button></div>
+          <div class="vault-item"><h4>Recorded lecture</h4><button class="vault-btn">Watch</button></div>
+          <div class="vault-item"><h4>Assignment upload</h4><button class="vault-btn">Submit</button></div>
+          <div class="vault-item"><h4>Daily quiz</h4><button class="vault-btn">Start</button></div>
+        </div>
+      </div>
+
+      <!-- doubt box (responsive) -->
+      <div class="doubt-premium">
+        <h3 style="color:#0B3C5D; margin-bottom:0.5rem;">❓ Ask your doubt (2h response)</h3>
+        <input type="text" placeholder="Your name" value="Rahul Patil">
+        <textarea placeholder="Type your doubt...">GK question about fundamental rights?</textarea>
+        <button class="btn-primary" style="background:#FF6B00; border:none; width:100%;" onclick="alert('Doubt submitted! You’ll get answer soon.')">Submit doubt</button>
+      </div>
+    </div>
+
+    <!-- right sidebar -->
+    <div class="dash-side">
+      <!-- leaderboard card -->
+      <div class="card">
+        <div class="card-title"><i>🏅</i> weekly leaderboard</div>
+        <ul class="rank-list">
+          <li class="rank-item"><span class="rank-number gold">1</span><div class="rank-info"><span class="rank-name">Priya Deshmukh</span></div><span class="rank-score">92%</span></li>
+          <li class="rank-item"><span class="rank-number">2</span><div class="rank-info"><span class="rank-name">Amit Shinde</span></div><span class="rank-score">89%</span></li>
+          <li class="rank-item"><span class="rank-number">3</span><div class="rank-info"><span class="rank-name">Rahul Patil</span></div><span class="rank-score">85%</span></li>
+          <li class="rank-item"><span class="rank-number">4</span><div class="rank-info"><span class="rank-name">Sneha Kulkarni</span></div><span class="rank-score">82%</span></li>
+          <li class="rank-item"><span class="rank-number">5</span><div class="rank-info"><span class="rank-name">Rohan Jadhav</span></div><span class="rank-score">80%</span></li>
+        </ul>
+      </div>
+
+      <!-- live mock test mini -->
+      <div class="mock-box">
+        <h3 style="color:#0B3C5D;">📝 live mock (SSC)</h3>
+        <p class="question">Q: 25% of a number is 100, the number is?</p>
+        <div class="option-group">
+          <button class="option-btn" onclick="checkMock(400)">400</button>
+          <button class="option-btn" onclick="checkMock(250)">250</button>
+          <button class="option-btn" onclick="checkMock(500)">500</button>
+        </div>
+        <div id="mockFeedback" class="test-feedback">⚡ choose an option</div>
+      </div>
+
+      <!-- AI suggestion card -->
+      <div class="card" style="background: #FFF3E8;">
+        <div class="card-title"><i>🧠</i> AI insight</div>
+        <p style="margin-bottom:10px;">⚠️ GK score 20% below avg. Revise current affairs 20 min/day.</p>
+        <div style="background:#FF6B0020; padding:0.8rem; border-radius:40px;">📘 recommended: weekly GK digest</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- admin panel premium (responsive) -->
+  <div class="admin-panel-premium">
+    <h2>⚙️ admin command centre — worth ₹2,00,000 look</h2>
+    <div class="admin-actions">
+      <button class="admin-btn" onclick="alert('demo: add student')">➕ Add student</button>
+      <button class="admin-btn" onclick="alert('upload notes')">📤 Upload notes</button>
+      <button class="admin-btn" onclick="alert('post notice')">📢 Post notice</button>
+      <button class="admin-btn" onclick="alert('reports & analytics')">📋 view reports</button>
+      <button class="admin-btn" onclick="alert('batch manage')">👥 manage batches</button>
+    </div>
+    <div class="admin-stats">
+      <div><span>attendance</span> 87%</div>
+      <div><span>mock tests</span> 142</div>
+      <div><span>revenue (month)</span> ₹4.2L</div>
+    </div>
+  </div>
+
+  <!-- footer -->
+  <footer>
+    <div class="footer-copy">© 2026 Wankhede Kalam Academy — where ranks are made</div>
+    <div class="footer-contact">
+      <span>📞 94213-94213</span>
+      <span>📧 wankhede@premium.in</span>
+    </div>
+  </footer>
+</div>
+
+<!-- combined JavaScript (countdown, chart, mock) -->
+<script>
+  // countdown (from first code, responsive value)
+  let countDownDate = new Date().getTime() + 86400000; // tomorrow same time
+  let timer = setInterval(function() {
+    let now = new Date().getTime();
+    let distance = countDownDate - now;
+    let hours = Math.floor((distance % (86400000)) / (3600000));
+    let minutes = Math.floor((distance % 3600000) / 60000);
+    document.getElementById("countdown").innerHTML = hours + "h " + minutes + "m";
+    if (distance < 0) {
+      clearInterval(timer);
+      document.getElementById("countdown").innerHTML = "0h 0m";
+    }
+  }, 1000);
+
+  // chart (responsive canvas)
+  const ctx = document.getElementById('performanceChart').getContext('2d');
+  new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: ['Math', 'Reasoning', 'English', 'GK', 'Science'],
+      datasets: [{
+        label: 'score %',
+        data: [80, 70, 85, 60, 78],
+        backgroundColor: '#FF6B00',
+        borderRadius: 8
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: { y: { beginAtZero: true, max: 100 } }
+    }
+  });
+
+  // mock check
+  function checkMock(ans) {
+    let fb = document.getElementById('mockFeedback');
+    if (ans === 400) {
+      fb.innerHTML = '✅ absolutely correct! 25% of 400 = 100';
+      fb.style.background = '#d9f0d9';
+    } else {
+      fb.innerHTML = '❌ not quite. (hint: 25% = 1/4)';
+      fb.style.background = '#ffe0e0';
+    }
+  }
+
+  // for any legacy first code call
+  window.checkAnswer = function(ans) {
+    let fb = document.getElementById('mockFeedback');
+    if (ans == 100) fb.innerHTML = '✅ correct (legacy)';
+    else fb.innerHTML = '❌ try again';
+  };
+</script>
+
+<!-- ensure progress fill for fee card is set (static from style, no extra needed) -->
+</body>
+</html>
